@@ -14,4 +14,4 @@ jobs:
       - run: |
           pip install -q --only-binary :all: --disable-pip-version-check aiohttp
           ulimit -n 65535
-          python3 flood.py 300 900
+          python3 flood.py 300 900 5
