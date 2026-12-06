@@ -1,0 +1,17 @@
+name: flood
+on: workflow_dispatch
+jobs:
+  hit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 10
+      fail-fast: false
+      matrix:
+        n: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q --only-binary :all: --disable-pip-version-check aiohttp
+          ulimit -n 65535
+          python3 flood.py 300 900 5
