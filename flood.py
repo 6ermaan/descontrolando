@@ -7,8 +7,9 @@ DATA  = {"usuario": "admin", "password": "x"}
 HDRS  = {"Content-Type": "application/x-www-form-urlencoded",
          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
-CONC = int(sys.argv[1]) if len(sys.argv) > 1 else 300
-DUR  = int(sys.argv[2]) if len(sys.argv) > 2 else 900
+CONC    = int(sys.argv[1]) if len(sys.argv) > 1 else 300
+DUR     = int(sys.argv[2]) if len(sys.argv) > 2 else 900
+TIMEOUT = float(sys.argv[3]) if len(sys.argv) > 3 else 8.0
 
 stats = collections.Counter()
 t0 = time.time()
@@ -19,7 +20,7 @@ async def worker(session, sem, deadline):
             try:
                 async with session.post(URL, data=DATA, headers=HDRS,
                                         allow_redirects=False,
-                                        timeout=aiohttp.ClientTimeout(total=8)) as r:
+                                        timeout=aiohttp.ClientTimeout(total=TIMEOUT)) as r:
                     await r.read()
                     stats[r.status] += 1
             except asyncio.TimeoutError:
